@@ -10,5 +10,6 @@ import Foundation
 extension Wizard {
     func readyForBattle() {
         print("\(name) is ready for battle!")
+        
     }
 }
