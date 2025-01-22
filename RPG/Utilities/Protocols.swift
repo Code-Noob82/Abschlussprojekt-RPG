@@ -7,8 +7,8 @@
 
 import Foundation
 
-protocol Attack: CustomStringConvertible {
-    var isAttacking: Bool { get set }
+protocol Attacking {
+    var wizardSpell: Bool { get set }
     
-    func wizardSpell()
+    func attack()
 }

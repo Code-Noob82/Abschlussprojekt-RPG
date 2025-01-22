@@ -8,15 +8,16 @@
 import Foundation
 
 class Wizard {
-    let name: String
+    var name: String
+    var healthPoints: Double
     var mana: Double
     
-    init(name: String, mana: Double) {
+    init(name: String, healthPoints: Double, mana: Double) {
         self.name = name
+        self.healthPoints = healthPoints
         self.mana = mana
     }
     
     func wizardSpell() {
-        
     }
 }

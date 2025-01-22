@@ -9,8 +9,9 @@ import Foundation
 
 
 class Gryffindor: Wizard {
-    
-    override init(name: String, healthPoints: Double, manaPoints: Double) {
-        
+    override init(name: String, healthPoints: Double, mana: Double) {
+        super.init(name: name, healthPoints: healthPoints, mana: mana)
     }
+    func goodWizardTypes() {
+        }
 }
