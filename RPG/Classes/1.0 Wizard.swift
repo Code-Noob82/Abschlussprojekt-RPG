@@ -10,14 +10,10 @@ import Foundation
 class Wizard {
     var name: String
     var healthPoints: Double
-    var mana: Double
+    //var mana: Double
     
-    init(name: String, healthPoints: Double, mana: Double) {
+    init(name: String, healthPoints: Double) {
         self.name = name
         self.healthPoints = healthPoints
-        self.mana = mana
-    }
-    
-    func wizardSpell() {
     }
 }
