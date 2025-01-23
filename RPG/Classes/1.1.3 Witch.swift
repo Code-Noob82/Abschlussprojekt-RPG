@@ -7,11 +7,8 @@
 
 import Foundation
 
-class Witch: GoodWizard {
-    
-    override func stupor() {
+class Witch: Hero {
+    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
         <#code#>
-    }
-    func VulneraSanentur() {
     }
 }

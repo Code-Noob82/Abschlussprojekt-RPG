@@ -26,7 +26,7 @@
 		DDA9549D2D3FB7100042E5BB /* Exceptions for "RPG" folder in "RPG" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Structs/Structs.swift,
+				Structs/Wizardrod.swift,
 			);
 			target = CE2F4BF52C9D636900643971 /* RPG */;
 		};

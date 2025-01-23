@@ -14,6 +14,7 @@ class Character: CustomStringConvertible {
     
     var name: String
     var healthPoints: Double
+    var wizardrod: wizardrod? = nil
     var attack: Double
     var defense: Double
     

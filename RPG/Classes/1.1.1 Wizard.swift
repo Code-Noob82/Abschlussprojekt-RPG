@@ -7,13 +7,13 @@
 
 import Foundation
 
-class Wizard: Character {
+class Wizard: Hero {
     override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
         super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense)
     }
     func stupor() {
         let stuporDamage: Double = 20
         healthPoints -= stuporDamage
-        print("\(name) verwendet den Zauberspruch Stupor und fügt (\(BadWizard.name)(\(stuporDamage) Schadenpunkte zu.")
+        print("\(name) verwendet den Zauberspruch Stupor und fügt dem Gegner \(stuporDamage) Schadenpunkte zu.")
     }
 }
