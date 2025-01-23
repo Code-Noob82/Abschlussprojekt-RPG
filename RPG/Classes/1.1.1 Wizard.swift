@@ -7,9 +7,9 @@
 
 import Foundation
 
-class GoodWizard: Wizard {
-    override init(name: String, healthPoints: Double) {
-        super.init(name: name, healthPoints: healthPoints)
+class Wizard: Character {
+    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
+        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense)
     }
     func stupor() {
         let stuporDamage: Double = 20
