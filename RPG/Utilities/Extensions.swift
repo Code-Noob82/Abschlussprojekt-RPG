@@ -9,7 +9,7 @@ import Foundation
 
 extension Wizard {
     func readyForBattle() {
-        print("\(name) is ready for battle!")
-        
+        print("\(name) ist bereit für den Kampf!")
+        print()
     }
 }

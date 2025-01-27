@@ -7,14 +7,10 @@
 
 import Foundation
 
-enum BadWizardTypes: String {
-    case crucio = "Crucio"
-    case imperio = "Imperio"
-    case avadaKedavra = "Avada Kedavra"
-}
-
-enum GoodWizardTypes: String {
-    case protegoMaxima = "Protego Maxima"
-    case expelliarmus = "Expelliarmus"
-    case avadaCedavra = "Avada Cedavra"
+enum StatusTypes: String {
+    case none = "👍👍👍ist gesund👍👍👍"
+    case crucio = "😫😫😫ist mit dem Crucio verflucht😫😫😫"
+    case incendio = "🔥🔥🔥wird mit einem Feuerstrahl verbrannt🔥🔥🔥"
+    case expelliarmus = "🥢🥢🥢wurde durch den Expelliarmus entwaffnet🥢🥢🥢"
+    case petrificusTotalus = "🗿🗿🗿 mit dem Petrificus Totalus verflucht🗿🗿🗿"
 }

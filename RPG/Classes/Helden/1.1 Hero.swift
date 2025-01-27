@@ -8,14 +8,21 @@
 import Foundation
 
 class Hero: Character {
+    
     override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
         super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense)
     }
-    func attack() {
-        super.attack(ziel: Antihero, schaden: attack(ziel: <#T##Character#>, schaden: <#T##Double#>))
-        
+    override func attack(ziel: Character) {
+       
         let stuporDamage: Double = 20
         healthPoints -= stuporDamage
-        print("\(name) verwendet den Zauberspruch Stupor und fügt (\(Antihero)(\(stuporDamage) Schadenpunkte zu.")
+        print("\(name) verwendet den Zauberspruch Stupor und fügt (\(ziel.name)(\(stuporDamage) Schadenpunkte zu.")
+    }
+    
+    override func getHP(_ reciveHP: Double) {
+        <#code#>
+    }
+    
+    func angriffsMenu(_ gegnerListe: [Gegner], _ heldenListe: [Held]){
     }
 }

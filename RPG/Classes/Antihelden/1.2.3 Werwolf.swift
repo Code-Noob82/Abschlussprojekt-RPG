@@ -1,13 +1,13 @@
 //
-//  1.1.2 HealWizard.swift
+//  Werwolf.swift
 //  RPG
 //
-//  Created by Dominik Baki on 22.01.25.
+//  Created by Dominik Baki on 23.01.25.
 //
 
 import Foundation
 
-class Witch: Hero {
+class Werwolf: Antihero {
     override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
         <#code#>
     }
