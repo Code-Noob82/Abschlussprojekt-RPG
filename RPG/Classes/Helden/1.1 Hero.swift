@@ -20,9 +20,8 @@ class Hero: Character {
     }
     
     override func getHP(_ reciveHP: Double) {
-        <#code#>
     }
     
-    func angriffsMenu(_ gegnerListe: [Gegner], _ heldenListe: [Held]){
+    func angriffsMenu(_ gegnerListe: [Antihero], _ heldenListe: [Hero]){
     }
 }

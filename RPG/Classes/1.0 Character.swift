@@ -61,6 +61,7 @@ class Character: CustomStringConvertible {
             }
         } else {
             status = .none
+            statusEffect()
         }
     }
     
@@ -69,9 +70,11 @@ class Character: CustomStringConvertible {
             print ("\(self.name) leidet unter dem Cruciatus-Fluch und verliert 10% seiner HP!")
             healthPoints *= 0.9
             print ("\(self.name) hat jetzt nur noch \(self.healthPoints) HP!")
+            statusEffect()
         } else {
             print ("\(self.name) ist nicht mehr verflucht!")
             status = .none
+            statusEffect()
         }
     }
     

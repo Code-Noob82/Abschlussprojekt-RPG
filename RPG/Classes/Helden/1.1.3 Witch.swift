@@ -15,7 +15,7 @@ class Witch: Hero {
         super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense)
     }
     
-    func TeamHealing(ziel: Hero, healPower: Double) {
+    func TeamHealing(ziel: Hero, healPower: Double = 50.0) {
         if mana >= 20 { // Mana-Kosten für den Zauber
             print("Die Hexe \(name) wirkt einen Heil-Zauber auf Ihren Gefährten \(self.name) und heilt ihn um \(healPower)!")
             ziel.healthPoints += healPower
@@ -28,5 +28,22 @@ class Witch: Hero {
     
     func selfhealing(ziel: Witch, healPower: Double) {
         
+    }
+    override func angriffsMenu(_ gegnerListe: [Antihero], _ heldenListe: [Hero]) {
+        print("""
+            1. Mitspieler heilen
+            2. Basic Attack
+            """)
+        let input = readLine()!
+        switch input {
+        case "1":
+            self.TeamHealing(ziel: heldenListe.randomElement()!)
+        case "2":
+            self.attack(ziel: gegnerListe.randomElement()!)
+            print()
+        default:
+            print("Ungültige Eingabe! Bitte Angriff wählen!")
+            self.angriffsMenu(gegnerListe, heldenListe)
+        }
     }
 }

@@ -8,7 +8,6 @@
 import Foundation
 
 class Werwolf: Antihero {
-    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
-        <#code#>
-    }
+//    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
+//    }
 }

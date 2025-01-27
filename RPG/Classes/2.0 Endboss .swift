@@ -8,7 +8,6 @@
 import Foundation
 
 class Endboss: Antihero {
-    var schergeBeschworen = false
 
     func flaechenAngriff(ziele: [Hero]) {
         let schaden = 15.0 // Hier müsste nun auch der Schaden der Waffe verwendet werden
@@ -24,9 +23,6 @@ class Endboss: Antihero {
 
     func beschwoereSchergen() -> Scherge {
         print("\(name) ist geschwächt und braucht Hilfe - \(name) beschwört seinen Schergen!")
-        if !schergeBeschworen {
-            schergeBeschworen = true
-            return Scherge(spezialAttacke: "giftiger Schlangenbiss")
-        }
+            return Scherge(name: "Nagini", healthPoints: 30, attack: 30, defense: 20)
     }
 }

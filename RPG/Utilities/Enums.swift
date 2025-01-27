@@ -14,3 +14,7 @@ enum StatusTypes: String {
     case expelliarmus = "🥢🥢🥢wurde durch den Expelliarmus entwaffnet🥢🥢🥢"
     case petrificusTotalus = "🗿🗿🗿 mit dem Petrificus Totalus verflucht🗿🗿🗿"
 }
+
+enum TrankTyp: String, CaseIterable {
+    case heilung = "Heiltrank"
+}
