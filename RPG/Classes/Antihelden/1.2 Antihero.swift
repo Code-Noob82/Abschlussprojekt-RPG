@@ -8,8 +8,8 @@
 import Foundation
 
 class Antihero: Character {
-    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
-        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense)
+    override init(name: String, healthPoints: Double, attack: Double, defense: Double, status: StatusTypes) {
+        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense, status: .gesund)
     }
     func attack(ziel: Character, schaden: Double) {
        

@@ -18,7 +18,7 @@ class Animagus: Wizard {
     
     override func attack(ziel: Character) {
         if tAnimagus == true {
-            self.attack *= 2
+            self.attack *= 1.2
         }
         
         ziel.healthPoints -= attack

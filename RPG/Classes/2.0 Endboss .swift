@@ -10,7 +10,7 @@ import Foundation
 class Endboss: Antihero {
 
     func flaechenAngriff(ziele: [Hero]) {
-        let schaden = 15.0 // Hier müsste nun auch der Schaden der Waffe verwendet werden
+        let schaden = 15.0
         print("\(name) setzt einen Flächenangriff ein!")
         for hero in ziele {
             hero.healthPoints -= schaden
@@ -23,6 +23,7 @@ class Endboss: Antihero {
 
     func beschwoereSchergen() -> Scherge {
         print("\(name) ist geschwächt und braucht Hilfe - \(name) beschwört seinen Schergen!")
-            return Scherge(name: "Nagini", healthPoints: 30, attack: 30, defense: 20)
+        return Scherge(name: "Nagini", healthPoints: 30, attack: 30, defense: 20, status: .gesund)
     }
 }
+

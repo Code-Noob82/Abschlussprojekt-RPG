@@ -13,54 +13,55 @@ class Character: CustomStringConvertible {
     }
     
     var name: String
-    var healthPoints: Double
-    var wizardrod: Wizardrod? = nil
-    var status: StatusTypes = .none
+    var healthPoints: Double {
+        didSet { // Überprüft, ob die HP sich geändert haben und ob der Held noch am Leben ist
+            if healthPoints != oldValue && healthPoints > 0{
+            } else if healthPoints <= 0{
+                status = .kritisch //Todesstatus könnte auch ein eigener Case sein
+                    print("\(name) ist leider gestorben")
+                   }
+               }
+           }
+    var status: StatusTypes
     var attack: Double
     var defense: Double
     var burnCounter = 2
     var stoneCounter = 2
     
     
-    init(name: String, healthPoints: Double, attack: Double, defense: Double) {
+    init(name: String, healthPoints: Double, attack: Double, defense: Double, status: StatusTypes) {
         self.name = name
         self.healthPoints = healthPoints
+        self.status = StatusTypes.gesund
         self.attack = attack
         self.defense = defense
     }
     
     func statusEffect() {
         switch status {
-        case .none:
-            print ("\(name) ist \(status)!")
+        case .gesund:
+            print ("\(name) ist \(status.rawValue)!")
             return
-        case .crucio:
-            print ("\(name) ist \(status)!")
+        case .verletzt:
+            print ("\(name) ist \(status.rawValue)!")
             fluchEffect()
-        case .incendio:
-            print ("\(name) ist \(status)!")
-            burnEffect()
-        case .expelliarmus:
-            print ("\(name) \(status)!")
-            print ("\(name) ist entwaffnet 🥢🥢🥢 und kann nicht mehr angreifen!")
-        case .petrificusTotalus:
-            print ("\(name) ist \(status)!")
-            stoneEffect()
+        case .kritisch:
+            print ("\(name) ist \(status.rawValue)!")
         default:
-            print ("\(name) ist \(status)!")
+            print ("\(name) ist \(status.rawValue)!")
         }
     }
     
     func attack(ziel: Character) {
-        if status != .crucio {                                                          // wie füge ich hier die anderen cases ein?
-            print ("\(self.name) greift \(ziel.name) (\(ziel.healthPoints) HP) an!")
+        if status != .gestorben {
+            print ("\(self.name) greift \(ziel.name) an! ⚔️ \(ziel.name) hat noch \(ziel.healthPoints)")
             let schaden: Double = attack - ziel.defense
             ziel.healthPoints -= schaden
             if ziel.healthPoints <= 0 {
                 print ("\(ziel.name) scheidet aus dem Spiel aus!")
             }
         } else {
-            status = .none
+            status = .gesund
             statusEffect()
         }
     }
@@ -73,7 +74,7 @@ class Character: CustomStringConvertible {
             statusEffect()
         } else {
             print ("\(self.name) ist nicht mehr verflucht!")
-            status = .none
+            status = .gesund
             statusEffect()
         }
     }

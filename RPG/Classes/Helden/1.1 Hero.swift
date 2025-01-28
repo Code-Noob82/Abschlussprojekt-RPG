@@ -9,8 +9,8 @@ import Foundation
 
 class Hero: Character {
     
-    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
-        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense)
+    override init(name: String, healthPoints: Double, attack: Double, defense: Double, status: StatusTypes) {
+        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense, status: .gesund)
     }
     override func attack(ziel: Character) {
        

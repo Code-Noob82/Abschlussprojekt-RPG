@@ -8,17 +8,17 @@
 import Foundation
 
 class Wizard: Hero {
-    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
-        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense)
+    override init(name: String, healthPoints: Double, attack: Double, defense: Double, status: StatusTypes) {
+        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense, status: .gesund)
     }
     func stupor(ziel: Antihero) {
         let stuporDamage: Double = 20
         ziel.healthPoints -= stuporDamage
-        print("\(name) verwendet den Zauberspruch Stupor und fügt dem Gegner \(stuporDamage) Schadenpunkte zu.")
+        print("\(name) verwendet den Zauberspruch Stupor und greift \(ziel.name) an! \(ziel.name) erleidet \(stuporDamage) Schadenpunkte.")
     }
     override func angriffsMenu(_ gegnerListe: [Antihero], _ heldenListe: [Hero]) {
         print("""
-            1. Zauber Stupor
+            1. Zauberspruch Stupor
             2. Basic Attack
             """)
         let input = readLine()!

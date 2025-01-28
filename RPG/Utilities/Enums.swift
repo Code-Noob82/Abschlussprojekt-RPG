@@ -8,13 +8,14 @@
 import Foundation
 
 enum StatusTypes: String {
-    case none = "👍👍👍ist gesund👍👍👍"
-    case crucio = "😫😫😫ist mit dem Crucio verflucht😫😫😫"
-    case incendio = "🔥🔥🔥wird mit einem Feuerstrahl verbrannt🔥🔥🔥"
-    case expelliarmus = "🥢🥢🥢wurde durch den Expelliarmus entwaffnet🥢🥢🥢"
-    case petrificusTotalus = "🗿🗿🗿 mit dem Petrificus Totalus verflucht🗿🗿🗿"
+    case gesund = "👍👍👍ist gesund👍👍👍"
+    case verletzt = "😢😢😢ist verletzt😢😢😢"
+    case kritisch = "😫😫😫Zustand ist kritisch😫😫😫"
+    case gestorben = "💀💀💀ist gestorben💀💀💀"
 }
 
 enum TrankTyp: String, CaseIterable {
-    case heilung = "Heiltrank"
+    case heilung = "kleiner Heiltrank"
+    case stärkung = "starker Heiltrank"
+    case mächtig = "mächtiger Heiltrank"
 }

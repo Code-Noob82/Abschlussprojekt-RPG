@@ -1,7 +1,8 @@
 import Foundation
 
-print("Hello, World!")
+
+
+print()
 
 let game = Game()
-
 game.play()

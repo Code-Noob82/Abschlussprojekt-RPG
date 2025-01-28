@@ -10,22 +10,15 @@ import Foundation
 struct Item: CustomStringConvertible {
     let name: String
     let beschreibung: String
-    let typ: TrankTyp
-    let staerke: Int
+    let staerke: Double
 
     var description: String {
-                return "\(name) (\(typ.rawValue)): \(beschreibung)\nStärke: \(staerke)"
+        return "\(name): \(beschreibung)\nStärke: \(staerke)"
         }
     
     func benutzen(ziel: Hero) {
-            print("Benutze \(name)...")
-        switch typ {
-        case .heilung:
-            if let ziel = ziel {
-                ziel.healthPoints += staerke
-                print("\(ziel.name) wurde um \(staerke) HP geheilt. Aktuelle HP: \(ziel.hp)")
-            } else {
-                print("Kein Ziel ausgewählt.")
-            }
-        }
-    }
+          print("Benutze \(name)...")
+              ziel.healthPoints += staerke
+              print("\(ziel.name) wurde um \(staerke) HP geheilt. Aktuelle HP: \(ziel.healthPoints)")
+      }
+  }

@@ -20,7 +20,6 @@ struct TalkingHat {
         
         let input: Int = Int(readLine()!) ?? 0
         if input >= 1 && input <= items.count {
-            held.wizardrod = items[input-1]
             print("\(items[input-1].name) erfolreich ausgerüstet!")
             items.remove(at: input-1)
         } else {

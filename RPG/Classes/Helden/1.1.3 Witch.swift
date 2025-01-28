@@ -10,9 +10,9 @@ import Foundation
 class Witch: Hero {
     var mana: Double
     
-    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
+    override init(name: String, healthPoints: Double, attack: Double, defense: Double, status: StatusTypes) {
         self.mana = 100.0
-        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense)
+        super.init(name: name, healthPoints: healthPoints, attack: attack, defense: defense, status: .gesund)
     }
     
     func TeamHealing(ziel: Hero, healPower: Double = 50.0) {
@@ -26,7 +26,7 @@ class Witch: Hero {
         }
     }
     
-    func selfhealing(ziel: Witch, healPower: Double) {
+    func selfhealing(healPower: Double) {
         
     }
     override func angriffsMenu(_ gegnerListe: [Antihero], _ heldenListe: [Hero]) {
