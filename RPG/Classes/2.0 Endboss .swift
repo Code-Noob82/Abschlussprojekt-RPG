@@ -10,7 +10,7 @@ import Foundation
 class Endboss: Antihero {
 
     func flaechenAngriff(ziele: [Hero]) {
-        let schaden = 15.0
+        let schaden = 25.0
         print("\(name) setzt einen Flächenangriff ein!")
         for hero in ziele {
             hero.healthPoints -= schaden

@@ -31,16 +31,16 @@ class Animagus: Wizard {
         tAnimagus.toggle()           // Hilfe durch Eduard
         if tAnimagus == true {
             print ("\(name) hat sich in einen Werwolf verwandelt!")
-            let damage = 25.0
-            ziel.healthPoints -= damage
-            print("\(name) setzt eine Klauenattacke gegen \(ziel.name) ein und verursacht \(damage) Schaden!")
+            let damage: Double = 25
+            print("\(name) setzt seine Klauenattacke gegen \(ziel.name) ein und verursacht \(damage) Schadenpunkte!")
+            ziel.healthPoints -= Double(damage)
             if ziel.healthPoints <= 0 {
                 print("\(ziel.name) wurde besiegt!")
             }
         }
         tAnimagus = false            
         if tAnimagus == false {
-            print("\(name) hat sich wieder in einen Zauber verwandelt!")
+            print("\(name) hat sich wieder in einen Zauberer verwandelt!")
         }
     }
     override func angriffsMenu(_ gegnerListe: [Antihero],_ heldenListe: [Hero]) {

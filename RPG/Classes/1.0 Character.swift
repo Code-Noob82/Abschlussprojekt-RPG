@@ -17,7 +17,7 @@ class Character: CustomStringConvertible, Attacking {
         didSet { // Überprüft, ob die HP sich geändert haben und ob der Held noch am Leben ist
             if healthPoints != oldValue && healthPoints > 0{
                 status = .verletzt
-                print ("\(name) hat noch \(self.healthPoints) HP")
+                print ("\(name) hat jetzt noch \(self.healthPoints) HP")
             } else if healthPoints <= 0{
                 status = .gestorben
                     print("\(name) ist leider gestorben")
@@ -42,10 +42,10 @@ class Character: CustomStringConvertible, Attacking {
     func statusEffect() {
         switch status {
         case .gesund:
-            print ("\(name) \(status.rawValue)!")
+            print ("\(status.rawValue)!")
             return
         case .verletzt:
-            print ("\(name) \(status.rawValue)!")
+            print ("\(status.rawValue)!")
             print ("\(name) hat noch \(self.healthPoints) HP")
         case .kritisch:
             print ("\(name) \(status.rawValue)!")
@@ -56,15 +56,14 @@ class Character: CustomStringConvertible, Attacking {
     
     func attack(ziel: Character) {
         if status != .gestorben {
-            print ("\(self.name) greift \(ziel.name) an! ⚔️ \(ziel.name) hat noch \(ziel.healthPoints)")
-            let schaden: Double = attack - ziel.defense
+            print ("\(self.name) greift \(ziel.name) an! ⚔️")
+            let schaden: Double = 25.0
             ziel.healthPoints -= schaden
             if ziel.healthPoints <= 0 {
                 print ("\(ziel.name) scheidet aus dem Spiel aus!")
             }
         } else {
             status = .gesund
-            statusEffect()
         }
     }
     
@@ -73,11 +72,9 @@ class Character: CustomStringConvertible, Attacking {
             print ("\(self.name) leidet unter dem Cruciatus-Fluch und verliert 10% seiner HP!")
             healthPoints *= 0.9
             print ("\(self.name) hat jetzt nur noch \(self.healthPoints) HP!")
-            statusEffect()
         } else {
             print ("\(self.name) ist nicht mehr verflucht!")
             status = .gesund
-            statusEffect()
         }
     }
     

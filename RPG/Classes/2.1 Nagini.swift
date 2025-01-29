@@ -16,7 +16,7 @@ class Scherge: Antihero {
 //    }
     func schlangenbiss(ziel: Character) {
         let sectumsempraDamage: Double = 30
-        ziel.healthPoints -= sectumsempraDamage
         print("\(name) verwendet Schlangenbiss und fügt (\(ziel.name)(\(sectumsempraDamage) Schadenpunkte zu.")
+        ziel.healthPoints -= sectumsempraDamage
     }
 }

@@ -13,14 +13,16 @@ class Wizard: Hero {
     }
     func stupor(ziel: Antihero) {
         let stuporDamage: Double = 20
+            print("\(name) greift \(ziel.name) mit einen Zauberspruch an! \(ziel.name) erleidet \(stuporDamage) Schadenpunkte.")
         ziel.healthPoints -= stuporDamage
-        print("\(name) verwendet den Zauberspruch Stupor und greift \(ziel.name) an! \(ziel.name) erleidet \(stuporDamage) Schadenpunkte.")
+        Thread.sleep(forTimeInterval: 1)
     }
     override func angriffsMenu(_ gegnerListe: [Antihero], _ heldenListe: [Hero]) {
         print("""
-            1. Zauberspruch Stupor
+            1. Zauberspruch
             2. Basic Attack
             """)
+        print()
         let input = readLine()!
         switch input {
         case "1":

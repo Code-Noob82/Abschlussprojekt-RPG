@@ -16,7 +16,7 @@ class Game {
     ]
     
     var gegnerListe: [Antihero] = [
-        Endboss(name: "Voldemort", healthPoints: 150, attack: 80, defense: 400, status: .gesund)
+        Endboss(name: "Voldemort", healthPoints: 250, attack: 80, defense: 400, status: .gesund)
     ]
     
     var roundCounter: Int = 0
@@ -30,11 +30,14 @@ class Game {
             for held in heldenListe {
                 held.schlachtRuf()
                 heldenAktion(held)
+                gegnerListe.removeAll(where: {$0.healthPoints <= 0})
+                gameOverF()
             }
             for antihero in gegnerListe {
                 gegnerAktion(antihero)
+                heldenListe.removeAll(where: {$0.healthPoints <= 0})
+                gameOverF()
             }
-            gameOverF()
         }
     }
     
@@ -49,7 +52,8 @@ class Game {
                         gegnerListe.append(scherge)
                         schergenBeschwoerung = true
                     }
-                }else {
+                }
+            }
                     
                     if !heldenListe.isEmpty{
                         
@@ -72,16 +76,17 @@ class Game {
                                 
                             }
                         }
-                        heldenListe.removeAll(where: {$0.healthPoints <= 0})
                     }
-                }
+                
                 
             }
-        }
     }
+
     func heldenAktion(_ held: Hero){
-        print("\n\(held.name) ist am Zug!\n")
-                    held.statusEffect()
+            held.statusEffect()
+            Thread.sleep(forTimeInterval: 1)
+            print("\n\(held.name) kann den Gegner angreifen!\n")
+            Thread.sleep(forTimeInterval: 1)
         //            if held.status != .vereist {
         //                heldenMenu(held)
         //            } else {
@@ -95,6 +100,7 @@ class Game {
             print("Was soll \(held.name) tun? Wähle eine Aktion!\n")
             print("[1] Gegner angreifen")
             print("[2] Tasche nutzen")
+            print()
             let input = readLine()!
             switch input {
             case "1":

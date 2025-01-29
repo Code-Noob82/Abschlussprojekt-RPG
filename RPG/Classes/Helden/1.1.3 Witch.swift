@@ -39,7 +39,7 @@ class Witch: Hero {
         case "1":
             self.TeamHealing(ziel: heldenListe.randomElement()!)
         case "2":
-            self.attack(ziel: gegnerListe.randomElement()!)
+            attack(ziel: gegnerListe.randomElement()!)
             print()
         default:
             print("Ungültige Eingabe! Bitte Angriff wählen!")

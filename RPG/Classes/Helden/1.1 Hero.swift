@@ -15,8 +15,8 @@ class Hero: Character {
     override func attack(ziel: Character) {
        
         let stuporDamage: Double = 20
-        healthPoints -= stuporDamage
-        print("\(name) verwendet den Zauberspruch Stupor und fügt (\(ziel.name)(\(stuporDamage) Schadenpunkte zu.")
+        print("\(name) verwendet den Zauberspruch Stupor und fügt \(ziel.name) \(stuporDamage) Schadenpunkte zu.")
+        ziel.healthPoints -= stuporDamage
     }
     
     override func getHP(_ reciveHP: Double) {

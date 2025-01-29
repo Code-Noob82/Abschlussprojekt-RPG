@@ -9,7 +9,8 @@ import Foundation
 
 extension Hero {
     func schlachtRuf() {
-        print("\(name) an!")
+        print("\nIst \(name) bereit für den Kampf?")
         print()
+        Thread.sleep(forTimeInterval: 1)
     }
 }

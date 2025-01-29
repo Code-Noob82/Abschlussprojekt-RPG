@@ -8,10 +8,10 @@
 import Foundation
 
 enum StatusTypes: String {
-    case gesund = "👍👍👍ist gesund👍👍👍"
-    case verletzt = "😢😢😢ist verletzt😢😢😢"
-    case kritisch = "😫😫😫Zustand ist kritisch😫😫😫"
-    case gestorben = "💀💀💀ist gestorben💀💀💀"
+    case gesund = "Der Kampfzustand ist 👍👍👍"
+    case verletzt = "😢😢😢Verletzt😢😢😢"
+    case kritisch = "😫😫😫Kritisch😫😫😫"
+    case gestorben = "💀💀💀Gestorben💀💀💀"
 }
 
 enum TrankTyp: String, CaseIterable {
