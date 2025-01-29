@@ -5,7 +5,7 @@
 
 ### UML
 
-<img src=img/UML.png width="50%">
+<img src=RPG/Image/rpg.png width="50%">
 
 Zeige hier ⬆️ dein UML Diagramm an
 1. Speichere dein Diagramm als Bild in dem "img" Ordner
