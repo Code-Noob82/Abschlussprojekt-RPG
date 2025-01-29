@@ -9,12 +9,12 @@ import Foundation
 
 class Animagus: Wizard {
     var tAnimagus: Bool = false
-//    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
-//        super.self.name = name
-//        super.self.healthPoints = healthPoints
-//        super.self.attack = attack
-//        super.self.defense = defense
-//    }
+    //    override init(name: String, healthPoints: Double, attack: Double, defense: Double) {
+    //        super.self.name = name
+    //        super.self.healthPoints = healthPoints
+    //        super.self.attack = attack
+    //        super.self.defense = defense
+    //    }
     
     override func attack(ziel: Character) {
         if tAnimagus == true {
@@ -27,34 +27,37 @@ class Animagus: Wizard {
             print("\(ziel.name) ist besiegt!")
         }
     }
-        func transform() {
-            tAnimagus.toggle()           // Hilfe durch Eduard
-            if tAnimagus == true {
-                print ("\(name) hat sich in einen Werwolf verwandelt!")
-            } else {
-                print ("\(name) hat sich wieder in einen Zauberer verwandelt")
+    func transform(ziel: Character) {
+        tAnimagus.toggle()           // Hilfe durch Eduard
+        if tAnimagus == true {
+            print ("\(name) hat sich in einen Werwolf verwandelt!")
+            let damage = 25.0
+            ziel.healthPoints -= damage
+            print("\(name) setzt eine Klauenattacke gegen \(ziel.name) ein und verursacht \(damage) Schaden!")
+            if ziel.healthPoints <= 0 {
+                print("\(ziel.name) wurde besiegt!")
             }
         }
-        override func angriffsMenu(_ gegnerListe: [Antihero],_ heldenListe: [Hero]) {
-            print("""
+        tAnimagus = false            
+        if tAnimagus == false {
+            print("\(name) hat sich wieder in einen Zauber verwandelt!")
+        }
+    }
+    override func angriffsMenu(_ gegnerListe: [Antihero],_ heldenListe: [Hero]) {
+        print("""
                 1. Basic Attack
                 2. Verwandeln
                 """)
-            let input = readLine()!
-            switch input {
-            case "1":
-                self.attack(ziel: gegnerListe.randomElement()!)
-            case "2":
-                self.transform()
-                func clawAttack(ziel: Antihero) {
-                    let damage = 25.0
-                    ziel.healthPoints -= damage
-                    print("\(name) setzt eine Klauenattacke gegen \(ziel.name) ein und verursacht \(damage) Schadenspunkte!")
-                }
+        let input = readLine()!
+        switch input {
+        case "1":
+            self.attack(ziel: gegnerListe.randomElement()!)
+        case "2":
+            self.transform(ziel: gegnerListe.randomElement()!)
             print()
-            default:
+        default:
             print("Ungültige Eingabe! Bitte Angriff wählen!")
-                self.angriffsMenu(gegnerListe, heldenListe)
+            self.angriffsMenu(gegnerListe, heldenListe)
         }
     }
 }

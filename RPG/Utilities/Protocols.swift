@@ -8,7 +8,9 @@
 import Foundation
 
 protocol Attacking {
-    var wizardSpell: Bool { get set }
+    var healthPoints: Double { get set }
+    var name: String { get set }
     
-    func attack()
+    func statusEffect()
+    func attack(ziel: Character)
 }

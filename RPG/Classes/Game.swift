@@ -16,7 +16,7 @@ class Game {
     ]
     
     var gegnerListe: [Antihero] = [
-        Endboss(name: "Voldemort", healthPoints: 500, attack: 80, defense: 400, status: .gesund)
+        Endboss(name: "Voldemort", healthPoints: 150, attack: 80, defense: 400, status: .gesund)
     ]
     
     var roundCounter: Int = 0
@@ -42,7 +42,7 @@ class Game {
         gegner.statusEffect()
         if gegner.status != .gestorben {
             if !schergenBeschwoerung {
-                if gegner is Endboss && gegner.healthPoints <= 100 {
+                if gegner is Endboss && gegner.healthPoints <= 130 {
                     let kopie = gegner as! Endboss
                     if !schergenBeschwoerung {
                         let scherge = kopie.beschwoereSchergen()

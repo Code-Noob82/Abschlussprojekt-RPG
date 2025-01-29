@@ -7,7 +7,7 @@
 
 import Foundation
 
-class Character: CustomStringConvertible {
+class Character: CustomStringConvertible, Attacking {
     var description: String {
         return "\(name) hat \(healthPoints) HP"
     }
