@@ -30,12 +30,12 @@ class Animagus: Wizard {
         func transform() {
             tAnimagus.toggle()           // Hilfe durch Eduard
             if tAnimagus == true {
-                print ("\(name) hat sich in einen Hund verwandelt!")
+                print ("\(name) hat sich in einen Werwolf verwandelt!")
             } else {
                 print ("\(name) hat sich wieder in einen Zauberer verwandelt")
             }
         }
-        override func angriffsMenu(_ gegnerListe: [Antihero], _ heldenListe: [Hero]) {
+        override func angriffsMenu(_ gegnerListe: [Antihero],_ heldenListe: [Hero]) {
             print("""
                 1. Basic Attack
                 2. Verwandeln
@@ -45,7 +45,12 @@ class Animagus: Wizard {
             case "1":
                 self.attack(ziel: gegnerListe.randomElement()!)
             case "2":
-                self.transform() // Hier noch eine Funktion einbauen
+                self.transform()
+                func clawAttack(ziel: Antihero) {
+                    let damage = 25.0
+                    ziel.healthPoints -= damage
+                    print("\(name) setzt eine Klauenattacke gegen \(ziel.name) ein und verursacht \(damage) Schadenspunkte!")
+                }
             print()
             default:
             print("Ungültige Eingabe! Bitte Angriff wählen!")

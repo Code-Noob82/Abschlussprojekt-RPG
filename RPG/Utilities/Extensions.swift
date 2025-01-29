@@ -7,9 +7,9 @@
 
 import Foundation
 
-extension Wizard {
-    func readyForBattle() {
-        print("\(name) ist bereit für den Kampf!")
+extension Hero {
+    func schlachtRuf() {
+        print("\(name) an!")
         print()
     }
 }

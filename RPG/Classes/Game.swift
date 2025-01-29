@@ -25,15 +25,10 @@ class Game {
     
     func play() {
         while !gameOver {
-            print("----------------------------------------------------------------------------------------------------------------")
-            print("Hallo Batch#24, wir haben durchgehalten und es geschafft!")
-            print("Danke für die bisherigen Abschlusspresentationen 😄 und noch viel Erfolg für die nachfolgenden Kandidaten/innen!")
-            print("Danke an das Lehrteam, Tutoren und alle anderen für die tolle Unterstütung 🙌")
-            print("----------------------------------------------------------------------------------------------------------------")
-            
             print("#########\n \nRunde \(roundCounter + 1)\n\n#########")
             roundCounter += 1
             for held in heldenListe {
+                held.schlachtRuf()
                 heldenAktion(held)
             }
             for antihero in gegnerListe {
@@ -85,7 +80,7 @@ class Game {
         }
     }
     func heldenAktion(_ held: Hero){
-        print("\(held.name) ist am Zug!")
+        print("\n\(held.name) ist am Zug!\n")
                     held.statusEffect()
         //            if held.status != .vereist {
         //                heldenMenu(held)
@@ -97,8 +92,8 @@ class Game {
         //        }
     
     
-            print("Was soll \(held.name) tun?")
-            print("[1] Angreifen")
+            print("Was soll \(held.name) tun? Wähle eine Aktion!\n")
+            print("[1] Gegner angreifen")
             print("[2] Tasche nutzen")
             let input = readLine()!
             switch input {
@@ -116,13 +111,11 @@ class Game {
     
     func gameOverF(){
         if gegnerListe.isEmpty || heldenListe.isEmpty {
-            print("### GAME OVER! ###")
             gameOver = true
             // Programm wird gestoppt:
-            print("Tschau.................")
+            print("### GAME OVER! ###")
             exit(0)
         }
-        
     }
 }
 

@@ -16,8 +16,10 @@ class Character: CustomStringConvertible {
     var healthPoints: Double {
         didSet { // Überprüft, ob die HP sich geändert haben und ob der Held noch am Leben ist
             if healthPoints != oldValue && healthPoints > 0{
+                status = .verletzt
+                print ("\(name) hat noch \(self.healthPoints) HP")
             } else if healthPoints <= 0{
-                status = .kritisch //Todesstatus könnte auch ein eigener Case sein
+                status = .gestorben
                     print("\(name) ist leider gestorben")
                    }
                }
@@ -40,15 +42,15 @@ class Character: CustomStringConvertible {
     func statusEffect() {
         switch status {
         case .gesund:
-            print ("\(name) ist \(status.rawValue)!")
+            print ("\(name) \(status.rawValue)!")
             return
         case .verletzt:
-            print ("\(name) ist \(status.rawValue)!")
-            fluchEffect()
+            print ("\(name) \(status.rawValue)!")
+            print ("\(name) hat noch \(self.healthPoints) HP")
         case .kritisch:
-            print ("\(name) ist \(status.rawValue)!")
+            print ("\(name) \(status.rawValue)!")
         default:
-            print ("\(name) ist \(status.rawValue)!")
+            print ("\(name) \(status.rawValue)!")
         }
     }
     
