@@ -20,7 +20,7 @@ class Character: CustomStringConvertible, Attacking {
                 print ("\(name) hat jetzt noch \(self.healthPoints) HP")
             } else if healthPoints <= 0{
                 status = .gestorben
-                    print("\(name) ist leider gestorben")
+                    print("\(name) wurde besiegt ☠️")
                    }
                }
            }

@@ -9,8 +9,8 @@ import Foundation
 
 enum StatusTypes: String {
     case gesund = "Der Kampfzustand ist 👍👍👍"
-    case verletzt = "😢😢😢Verletzt😢😢😢"
-    case kritisch = "😫😫😫Kritisch😫😫😫"
+    case verletzt = "Der Kampfzustand ist 😢😢😢"
+    case kritisch = "Der Kampfzustand ist 😫😫😫"
     case gestorben = "💀💀💀Gestorben💀💀💀"
 }
 

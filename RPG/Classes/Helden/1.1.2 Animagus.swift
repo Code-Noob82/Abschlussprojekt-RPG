@@ -21,18 +21,21 @@ class Animagus: Wizard {
             self.attack *= 1.2
         }
         
-        ziel.healthPoints -= attack
         print("\(name) greift \(ziel.name) an und fügt \(attack) Schadenspunkte zu.")
+        Thread.sleep(forTimeInterval: 1)
+        ziel.healthPoints -= attack
         if ziel.healthPoints <= 0 {
-            print("\(ziel.name) ist besiegt!")
+            print("\(ziel.name) wurde besiegt!")
         }
     }
     func transform(ziel: Character) {
         tAnimagus.toggle()           // Hilfe durch Eduard
         if tAnimagus == true {
             print ("\(name) hat sich in einen Werwolf verwandelt!")
+            Thread.sleep(forTimeInterval: 1)
             let damage: Double = 25
             print("\(name) setzt seine Klauenattacke gegen \(ziel.name) ein und verursacht \(damage) Schadenpunkte!")
+            Thread.sleep(forTimeInterval: 1)
             ziel.healthPoints -= Double(damage)
             if ziel.healthPoints <= 0 {
                 print("\(ziel.name) wurde besiegt!")

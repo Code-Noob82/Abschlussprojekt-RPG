@@ -15,8 +15,8 @@ class Scherge: Antihero {
 //        super .init(name: name, healthPoints: Double(healthPoints), attack: Double(attack), defense: Double(defense))
 //    }
     func schlangenbiss(ziel: Character) {
-        let sectumsempraDamage: Double = 30
-        print("\(name) verwendet Schlangenbiss und fügt (\(ziel.name)(\(sectumsempraDamage) Schadenpunkte zu.")
-        ziel.healthPoints -= sectumsempraDamage
+        let schlangenbissDamage: Double = 30
+        print("\(name) verwendet Schlangenbiss und fügt (\(ziel.name)(\(schlangenbissDamage) Schadenpunkte zu.")
+        ziel.healthPoints -= schlangenbissDamage
     }
 }

@@ -22,13 +22,17 @@ class Wizard: Hero {
             1. Zauberspruch
             2. Basic Attack
             """)
+        Thread.sleep(forTimeInterval: 1)
         print()
         let input = readLine()!
+        Thread.sleep(forTimeInterval: 1)
         switch input {
         case "1":
             self.stupor(ziel: gegnerListe.randomElement()!)
+            Thread.sleep(forTimeInterval: 1)
         case "2":
             self.attack(ziel: gegnerListe.randomElement()!)
+            Thread.sleep(forTimeInterval: 1)
             print()
         default:
             print("Ungültige Eingabe! Bitte Angriff wählen!")

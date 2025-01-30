@@ -23,7 +23,7 @@ struct TalkingHat {
         print("Welches Item willst du ausrüsten?")
         items.enumerated().forEach({print("\($0+1).\($1)")})
         
-        var input: Int = Int(readLine()!) ?? 0
+        let input: Int = Int(readLine()!) ?? 0
         if input >= 1 && input <= items.count {
 //            held.item = items[input-1]
             print("\(items[input-1].name) erfolreich ausgerüstet!")

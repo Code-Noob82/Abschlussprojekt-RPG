@@ -10,11 +10,12 @@ import Foundation
 class Endboss: Antihero {
 
     func flaechenAngriff(ziele: [Hero]) {
-        let schaden = 25.0
-        print("\(name) setzt einen Flächenangriff ein!")
+        let schaden = 30.0
+        print("\n\(name) setzt einen Flächenangriff ein!\n")
         for hero in ziele {
-            hero.healthPoints -= schaden
             print("\(name) fügt \(hero.name) \(schaden) Schaden zu!")
+            hero.healthPoints -= schaden
+            print()
             if hero.healthPoints <= 0 {
                 print("\(hero.name) wurde durch den Flächenangriff besiegt!")
             }
@@ -22,7 +23,7 @@ class Endboss: Antihero {
     }
 
     func beschwoereSchergen() -> Scherge {
-        print("\(name) ist geschwächt und braucht Hilfe - \(name) beschwört seinen Schergen!")
+        print("\(name) ist geschwächt 🤕 und braucht Hilfe - \(name) beschwört seinen 🐍 Schergen!")
         return Scherge(name: "Nagini", healthPoints: 30, attack: 30, defense: 20, status: .gesund)
     }
 }

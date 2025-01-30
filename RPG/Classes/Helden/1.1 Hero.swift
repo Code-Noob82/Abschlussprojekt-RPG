@@ -17,6 +17,8 @@ class Hero: Character {
         let stuporDamage: Double = 20
         print("\(name) verwendet den Zauberspruch Stupor und fügt \(ziel.name) \(stuporDamage) Schadenpunkte zu.")
         ziel.healthPoints -= stuporDamage
+        print()
+        Thread.sleep(forTimeInterval: 1)
     }
     
     override func getHP(_ reciveHP: Double) {

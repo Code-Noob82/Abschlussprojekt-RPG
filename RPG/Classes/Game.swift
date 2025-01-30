@@ -43,6 +43,7 @@ class Game {
     
     func gegnerAktion(_ gegner: Antihero){
         gegner.statusEffect()
+        Thread.sleep(forTimeInterval: 1)
         if gegner.status != .gestorben {
             if !schergenBeschwoerung {
                 if gegner is Endboss && gegner.healthPoints <= 130 {
@@ -68,10 +69,11 @@ class Game {
                             }
                         }
                         if gegner is Scherge && gegner.healthPoints >= 0 {
-                            let randomZahl = 1
+                            let randomZahl = Int.random(in: 1...2)
                             let kopie = gegner as! Scherge
                             switch randomZahl {
                             case 1: kopie.attack(ziel: heldenListe.randomElement()!)
+                            case 2: kopie.schlangenbiss(ziel: heldenListe.randomElement()!)
                             default: break
                                 
                             }
